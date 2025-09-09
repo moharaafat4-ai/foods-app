@@ -3,6 +3,10 @@ import 'package:provider/provider.dart';
 import '../dio/user_provider.dart';
 import '../services/auth_service.dart';
 
+// استيراد الصفحتين
+import 'about_app_screen.dart';
+import 'about_team_screen.dart';
+
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
@@ -15,7 +19,7 @@ class ProfileScreen extends StatelessWidget {
       appBar: AppBar(title: const Text("الملف الشخصي")),
       body: Padding(
         padding: const EdgeInsets.all(20),
-        child: Column(
+        child: ListView(
           children: [
             CircleAvatar(
               radius: 50,
@@ -35,6 +39,28 @@ class ProfileScreen extends StatelessWidget {
                 Navigator.pushReplacementNamed(context, '/login');
               },
               child: const Text("تسجيل الخروج"),
+            ),
+            const SizedBox(height: 40),
+            // زر للانتقال لشاشة About App
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => AboutAppScreen()),
+                );
+              },
+              child: const Text("عن التطبيق"),
+            ),
+            const SizedBox(height: 20),
+            // زر للانتقال لشاشة About Team
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => AboutTeamScreen()),
+                );
+              },
+              child: const Text("فريق التطوير"),
             ),
           ],
         ),
